@@ -1,0 +1,9 @@
+{
+    "IsEncrypted": false,
+    "Values": {
+        "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+        "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+        "ExternalApi_Key": "your_api_key_here",
+        "Database_ConnectionString": "your_connection_string_here"
+    }
+}
