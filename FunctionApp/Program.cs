@@ -1,17 +1,19 @@
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 
 var host = new HostBuilder()
-    .ConfigureAppConfiguration(config =>
+    .ConfigureAppConfiguration(builder =>
     {
-        config.AddJsonFile("local.settings.json", optional: true, reloadOnChange: true);
+        // Build a temporary configuration to read the "Values" section from local.settings.json
+        var tempConfig = new ConfigurationBuilder()
+            .AddJsonFile("local.settings.json", optional: true, reloadOnChange: true)
+            .Build();
+
+        // Add only the "Values" section to the main configuration
+        var valuesSection = tempConfig.GetSection("Values");
+        builder.AddConfiguration(valuesSection);
     })
     .ConfigureFunctionsWorkerDefaults()
-    .ConfigureServices(s =>
-    {
-        // Add services to the container.
-    })
     .Build();
 
 host.Run();
